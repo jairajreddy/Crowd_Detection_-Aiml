@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowd Analytics Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>AI Crowd Analytics Dashboard</h1>
+        <p>Real-Time Person Detection and Counting using YOLOv8</p>
+    </header>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <a href="/" class="btn btn-primary">Live Webcam</a>
+        <a href="/upload" class="btn btn-secondary">Upload Video</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Left Section: Live Video -->
+        <section class="video-section">
+            <div class="card">
+                <h2>Live Camera Feed</h2>
+                <img
+                    src="{{ url_for('video_feed') }}"
+                    alt="Live Video"
+                    class="video-frame"
+                >
+            </div>
+        </section>
+
+        <!-- Right Section: Statistics -->
+        <aside class="stats-section">
+            <div class="card stat-card">
+                <h3>Current Crowd Count</h3>
+                <div id="count" class="count-value">0</div>
+                <p>People Detected</p>
+            </div>
+
+            <div class="card info-card">
+                <h3>System Information</h3>
+                <ul>
+                    <li>Model: YOLOv8</li>
+                    <li>Detection: Person Only</li>
+                    <li>Input: Live Webcam</li>
+                    <li>Mode: Real-Time</li>
+                </ul>
+            </div>
+        </aside>
+
+    </main>
+
+</div>
+
+<script>
+function updateCount() {
+    fetch('/count')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('count').innerText = data.count;
+        });
+}
+
+setInterval(updateCount, 1000);
+updateCount();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Analytics Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Video Analytics Dashboard</h1>
+        <p>Timeline-based crowd analysis of uploaded video</p>
+    </header>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <a href="/" class="btn btn-primary">Live Webcam</a>
+        <a href="/upload" class="btn btn-secondary">Upload Another Video</a>
+
+        {% if report %}
+        <a href="{{ url_for('static', filename=report) }}"
+           class="btn btn-primary"
+           download>
+            Download Report
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+
+        <div class="card stat-card">
+            <h3>Average Crowd</h3>
+            <div class="count-value">{{ summary.average_count }}</div>
+            <p>People</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Peak Crowd</h3>
+            <div class="count-value">{{ summary.peak_count }}</div>
+            <p>Maximum People</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Peak Time</h3>
+            <div class="count-value" style="font-size: 42px;">
+                {{ summary.peak_time }}
+            </div>
+            <p>Timestamp</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Duration</h3>
+            <div class="count-value" style="font-size: 42px;">
+                {{ summary.duration }}
+            </div>
+            <p>Total Video Length</p>
+        </div>
+
+    </div>
+
+    <!-- Timeline Table -->
+    <div class="card timeline-card">
+        <h2>Crowd Count Timeline</h2>
+
+        <div class="timeline-table-wrapper">
+            <table class="timeline-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>People Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in summary.timeline %}
+                    <tr>
+                        <td>{{ item.time }}</td>
+                        <td>{{ item.count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Heatmap Section -->
+    {% if heatmap %}
+    <div class="card timeline-card" style="margin-top: 25px;">
+        <h2>Crowd Heatmap</h2>
+        <p class="heatmap-description">
+            Red areas indicate locations with the highest crowd concentration.
+        </p>
+
+        <img
+            src="{{ url_for('static', filename=heatmap) }}"
+            alt="Crowd Heatmap"
+            class="video-frame"
+        >
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

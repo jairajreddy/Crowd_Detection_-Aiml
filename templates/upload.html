@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video - Crowd Analytics</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Upload Video for Analysis</h1>
+        <p>Upload CCTV footage or any normal video to generate crowd analytics.</p>
+    </header>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <a href="/" class="btn btn-primary">Live Webcam</a>
+        <a href="/upload" class="btn btn-secondary">Upload Video</a>
+    </div>
+
+    <!-- Upload Card -->
+    <div class="card upload-card">
+        <h2>Select Video File</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input
+                type="file"
+                name="video"
+                accept="video/*"
+                required
+                class="file-input"
+            >
+
+            <button type="submit" class="btn btn-primary upload-btn">
+                Analyze Video
+            </button>
+        </form>
+
+        <p class="note">
+            Supported formats: MP4, AVI, MOV, MKV
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
